@@ -58,6 +58,18 @@ state. For example, a hierarchy may describe `1` as the parent of `2`,
 and `2` as the parent of `3`; navigating to `3` builds the active path
 `1` → `2` → `3`.
 
+``` structured-text
+VAR
+    fbMachine : INF.Machine;
+    stateHierarchy : ARRAY[0..1] OF INF.Tuple := [
+        (superState := 1, subState := 2),
+        (superState := 2, subState := 3)
+    ];
+    targetState : INF.STATE := 3;
+    candidateTimestamp : INF.STAMP;
+END_VAR
+```
+
 The machine exposes:
 
 | Member | Purpose |
