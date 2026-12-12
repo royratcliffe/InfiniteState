@@ -723,6 +723,7 @@
               "Placeholder": "(string)InfiniteState",
               "Project": "(string)",
               "Released": "(bool)False",
+              "SIL2": "(bool)True",
               "Title": "(string)Infinite Topology State Machines",
               "Version": {
                 "@Type": "78562ae7",
