@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION SysTimeHighResSet : BOOL\nVAR_INPUT\n\t(* Candidate high-resolution RTC timestamp. *)\n\tSysTimeHighRes : ULINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)FUNCTION SysTimeHighResSet : BOOL\nVAR_INPUT\n\t(* Candidate high-resolution RTC timestamp. *)\n\tSysTimeHighRes : STAMP;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)742cafea-ca1e-4ee0-9b66-ad608b5a2e78_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)59",
+          "UniqueIdGenerator": "(string)64",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

@@ -2,7 +2,7 @@
 FUNCTION SysTimeHighResSet : BOOL
 VAR_INPUT
 	(* Candidate high-resolution RTC timestamp. *)
-	SysTimeHighRes : ULINT;
+	SysTimeHighRes : STAMP;
 END_VAR
 
 (* --- Implementation --- *)
