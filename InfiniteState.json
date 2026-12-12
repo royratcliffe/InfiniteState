@@ -1,0 +1,1247 @@
+{
+  "FileHeader": {
+    "companyName": "3S-Smart Software Solutions GmbH",
+    "productName": "CODESYS",
+    "productProfile": "CODESYS V3.5 SP22 Patch 4",
+    "creationDateTime": "2026-10-14T08:50:04",
+    "libraryFile": "InfiniteState.library",
+    "version": "2.0.0.0",
+    "primaryProject": "True"
+  },
+  "ProjectInformation": {
+    "Author": {
+      "Content": "Roy Ratcliffe",
+      "Type": "string"
+    },
+    "Company": {
+      "Content": "Roy Ratcliffe",
+      "Type": "string"
+    },
+    "DefaultNamespace": {
+      "Content": "INF",
+      "Type": "string"
+    },
+    "Description": {
+      "Content": "Lightweight but flexible and robust framework for managing complex state interactions, enabling developers to create more adaptable and maintainable stateful systems",
+      "Type": "string"
+    },
+    "DocFormat": {
+      "Content": "reStructuredText",
+      "Type": "string"
+    },
+    "IsEndUserLibrary": {
+      "Content": "False",
+      "Type": "bool"
+    },
+    "LanguageModelAttribute": {
+      "Content": "qualified-access-only",
+      "Type": "string"
+    },
+    "Placeholder": {
+      "Content": "InfiniteState",
+      "Type": "string"
+    },
+    "Project": {
+      "Content": "InfiniteState",
+      "Type": "string"
+    },
+    "Released": {
+      "Content": "False",
+      "Type": "bool"
+    },
+    "Title": {
+      "Content": "Infinite Topology State Machines",
+      "Type": "string"
+    },
+    "Version": {
+      "Content": "0.2.5.3",
+      "Type": "version"
+    },
+    "LibraryCategories": {
+      "Content": "",
+      "Type": "library-category-list"
+    },
+    "LastModificationDateTime": {
+      "Content": "2026-10-13T14:07:43",
+      "Type": "date"
+    }
+  },
+  "ProjectStructure": {
+    "Content": [
+      {
+        "Folder": "InfiniteState",
+        "Content": [
+          {
+            "Folder": "Enums",
+            "Content": [
+              {
+                "Object": "DataTypes.ERROR"
+              }
+            ]
+          },
+          {
+            "Folder": "Functions",
+            "Content": [
+              {
+                "Object": "POUs.chain_of_state"
+              },
+              {
+                "Object": "POUs.depth_in_chain"
+              },
+              {
+                "Object": "POUs.lca"
+              },
+              {
+                "Object": "POUs.pop_state_from_chain"
+              },
+              {
+                "Object": "POUs.push_state_to_chain"
+              },
+              {
+                "Object": "POUs.state_at_depth"
+              },
+              {
+                "Object": "POUs.super_state_of"
+              }
+            ]
+          },
+          {
+            "Folder": "Function Blocks",
+            "Content": [
+              {
+                "Object": "POUs.Machine",
+                "Content": [
+                  {
+                    "Object": "POUs.Machine.Methods.AtDepth"
+                  },
+                  {
+                    "Object": "POUs.Machine.Properties.Depth",
+                    "Content": [
+                      {
+                        "Object": "POUs.Machine.Properties.Depth.Accessors.Get"
+                      }
+                    ]
+                  },
+                  {
+                    "Object": "POUs.Machine.Methods.ElapsedInState"
+                  },
+                  {
+                    "Object": "POUs.Machine.Methods.EnterState"
+                  },
+                  {
+                    "Object": "POUs.Machine.Methods.ExitState"
+                  },
+                  {
+                    "Object": "POUs.Machine.Methods.GoTo"
+                  },
+                  {
+                    "Object": "POUs.Machine.Methods.InState"
+                  },
+                  {
+                    "Object": "POUs.Machine.Methods.StampAtDepth"
+                  },
+                  {
+                    "Object": "POUs.Machine.Methods.StampInState"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "Folder": "GlobalConstants",
+            "Content": [
+              {
+                "Object": "GlobalObjects.Constants"
+              }
+            ]
+          },
+          {
+            "Folder": "Interfaces"
+          },
+          {
+            "Folder": "Structs",
+            "Content": [
+              {
+                "Object": "DataTypes.Chain"
+              },
+              {
+                "Object": "DataTypes.Tuple"
+              }
+            ]
+          },
+          {
+            "Folder": "Types",
+            "Content": [
+              {
+                "Object": "DataTypes.DEPTH"
+              },
+              {
+                "Object": "DataTypes.STAMP"
+              },
+              {
+                "Object": "DataTypes.STATE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "Folder": "Library Information",
+        "Content": [
+          {
+            "Object": "POUs.GetLibVersionNumber"
+          },
+          {
+            "Object": "POUs.GetLibVersion"
+          },
+          {
+            "Object": "POUs.IsLibReleased"
+          }
+        ]
+      }
+    ]
+  },
+  "Libraries": {
+    "SysTimeRtc": {
+      "Namespace": "SysTimeRtc",
+      "Placeholder": "SysTimeRtc",
+      "SystemLibrary": false,
+      "LinkAllContent": false,
+      "QualifiedOnly": false,
+      "Optional": false,
+      "DefaultResolution": "SysTimeRtc, * (System)",
+      "TopLevelNode": true
+    },
+    "SysTimeCore": {
+      "Namespace": "SysTimeCore",
+      "Placeholder": "SysTimeCore",
+      "SystemLibrary": false,
+      "LinkAllContent": false,
+      "QualifiedOnly": false,
+      "Optional": false,
+      "DefaultResolution": "SysTimeCore, * (System)",
+      "TopLevelNode": false
+    },
+    "SysTypes2 Interfaces, * (System)": {
+      "Name": "SysTypes2 Interfaces",
+      "Version": "*",
+      "Company": "System",
+      "Namespace": "SysTypes",
+      "SystemLibrary": false,
+      "LinkAllContent": false,
+      "QualifiedOnly": false,
+      "Optional": false,
+      "TopLevelNode": false
+    },
+    "CmpErrors2 Interfaces, * (System)": {
+      "Name": "CmpErrors2 Interfaces",
+      "Version": "*",
+      "Company": "System",
+      "Namespace": "CmpErrors",
+      "SystemLibrary": false,
+      "LinkAllContent": false,
+      "QualifiedOnly": false,
+      "Optional": false,
+      "TopLevelNode": true
+    }
+  },
+  "DataTypes": {
+    "ERROR": {
+      "Name": "ERROR",
+      "Attributes": {
+        "qualified_only": {},
+        "conditionalshow": {},
+        "hide": {}
+      },
+      "ObjectType": "Enum",
+      "Verbatim": "TYPE ERROR",
+      "STDeclaration": "{attribute 'qualified_only'}\n{attribute 'conditionalshow'}\n{attribute 'conditionalshow' := 'DevMode'}\n{attribute 'hide'}\nTYPE ERROR : (\n\t\tNO_ERROR,\n\t\tDEPTH_ERR\n\t);\nEND_TYPE\n",
+      "Members": [
+        {
+          "Name": "NO_ERROR"
+        },
+        {
+          "Name": "DEPTH_ERR"
+        }
+      ],
+      "BaseType": {
+        "Class": "INT"
+      }
+    },
+    "Chain": {
+      "Name": "Chain",
+      "ObjectType": "Struct",
+      "Verbatim": "TYPE Chain : STRUCT",
+      "Variables": [
+        {
+          "Name": "states",
+          "Type": {
+            "Class": "Array",
+            "Verbatim": "ARRAY [LOWER_DEPTH..UPPER_DEPTH] OF STATE",
+            "BaseType": {
+              "Class": "STATE"
+            },
+            "Dimensions": [
+              {
+                "Lower": 0,
+                "Upper": 0
+              }
+            ]
+          }
+        },
+        {
+          "Name": "depth",
+          "Type": {
+            "Class": "DEPTH"
+          }
+        }
+      ],
+      "STDeclaration": "TYPE Chain : STRUCT\n\t\tstates : ARRAY[LOWER_DEPTH..UPPER_DEPTH] OF STATE;\n\t\tdepth  : DEPTH;\n\tEND_STRUCT\nEND_TYPE\n"
+    },
+    "Tuple": {
+      "Name": "Tuple",
+      "ObjectType": "Struct",
+      "Verbatim": "TYPE Tuple : STRUCT",
+      "Variables": [
+        {
+          "Name": "superState",
+          "Type": {
+            "Class": "STATE"
+          }
+        },
+        {
+          "Name": "subState",
+          "Type": {
+            "Class": "STATE"
+          }
+        }
+      ],
+      "STDeclaration": "TYPE Tuple : STRUCT\n\t\tsuperState : STATE;\n\t\tsubState   : STATE;\n\tEND_STRUCT\nEND_TYPE\n"
+    },
+    "DEPTH": {
+      "Name": "DEPTH",
+      "Comment": " Depth type representing the loop index for iterating through state\n   topology tuples. Use DINT as the underlying data type, a 32-bit\n   signed integer used as a zero-based array index. LOWER_BOUND and\n   UPPER_BOUND functions answer with this type. ",
+      "ObjectType": "Alias",
+      "Extends": {
+        "Class": "DINT"
+      },
+      "Verbatim": "TYPE DEPTH : DINT",
+      "STDeclaration": "(* Depth type representing the loop index for iterating through state\n   topology tuples. Use DINT as the underlying data type, a 32-bit\n   signed integer used as a zero-based array index. LOWER_BOUND and\n   UPPER_BOUND functions answer with this type. *)\nTYPE DEPTH : DINT;\nEND_TYPE\n"
+    },
+    "STAMP": {
+      "Name": "STAMP",
+      "ObjectType": "Alias",
+      "Extends": {
+        "Class": "SYSTIME",
+        "Verbatim": "SysTimeRtc.SYSTIME",
+        "Namespace": "SysTimeRtc"
+      },
+      "Verbatim": "TYPE STAMP : SysTimeRtc.SYSTIME",
+      "STDeclaration": "TYPE STAMP : SysTimeRtc.SYSTIME;\nEND_TYPE\n"
+    },
+    "STATE": {
+      "Name": "STATE",
+      "ObjectType": "Alias",
+      "Extends": {
+        "Class": "UINT"
+      },
+      "Verbatim": "TYPE STATE : UINT",
+      "STDeclaration": "TYPE STATE : UINT;\nEND_TYPE\n"
+    }
+  },
+  "Interfaces": {},
+  "GlobalObjects": {
+    "Constants": {
+      "Name": "Constants",
+      "Attributes": {
+        "conditionalshow": {},
+        "hide": {},
+        "analysis": {
+          "Value": "-43"
+        }
+      },
+      "ObjectType": "GVL",
+      "Variables": [
+        {
+          "Name": "LOWER_DEPTH",
+          "Type": {
+            "Class": "DEPTH"
+          },
+          "Initial": "0",
+          "Scope": [
+            "constant",
+            "global"
+          ]
+        },
+        {
+          "Name": "UPPER_DEPTH",
+          "Type": {
+            "Class": "DEPTH"
+          },
+          "Initial": "7",
+          "Scope": [
+            "constant",
+            "global"
+          ]
+        },
+        {
+          "Name": "ERROR_DEPTH",
+          "Type": {
+            "Class": "DEPTH"
+          },
+          "Initial": "-1",
+          "Scope": [
+            "constant",
+            "global"
+          ]
+        },
+        {
+          "Name": "EMPTY_STATE",
+          "Type": {
+            "Class": "STATE"
+          },
+          "Initial": "0",
+          "Scope": [
+            "constant",
+            "global"
+          ]
+        },
+        {
+          "Name": "EMPTY_STAMP",
+          "Type": {
+            "Class": "STAMP"
+          },
+          "Initial": "ULINT#0",
+          "Scope": [
+            "constant",
+            "global"
+          ]
+        }
+      ],
+      "STDeclaration": "{attribute 'conditionalshow'}\n{attribute 'conditionalshow' := 'DevMode'}\n{attribute 'hide'}\n{attribute 'analysis' := '-43'}\nVAR_GLOBAL CONSTANT\nEND_VAR\nVAR_GLOBAL CONSTANT\n\tLOWER_DEPTH : DEPTH := 0;\n\tUPPER_DEPTH : DEPTH := 7;\n\tERROR_DEPTH : DEPTH := -1;\n\tEMPTY_STATE : STATE := 0;\n\tEMPTY_STAMP : STAMP := ULINT#0;\nEND_VAR\n"
+    }
+  },
+  "POUs": {
+    "GetLibVersionNumber": {
+      "Name": "GetLibVersionNumber",
+      "Comment": " This function has been automatically generated from the project information.",
+      "ObjectType": "Function",
+      "ReturnType": "DWORD",
+      "Verbatim": "FUNCTION GetLibVersionNumber : DWORD",
+      "Variables": [
+        {
+          "Name": "GetLibVersionNumber",
+          "Type": {
+            "Class": "DWORD"
+          },
+          "Scope": [
+            "return",
+            "output"
+          ]
+        }
+      ],
+      "STDeclaration": "// This function has been automatically generated from the project information.\nFUNCTION GetLibVersionNumber : DWORD\nVAR_INPUT\nEND_VAR\n",
+      "STImplementation": "GetLibVersionNumber := 132355;\n",
+      "ObjectProperties": [
+        {
+          "Name": "BuildEnableSystemCall",
+          "Value": "true"
+        }
+      ]
+    },
+    "GetLibVersion": {
+      "Name": "GetLibVersion",
+      "Comment": " This function has been automatically generated from the project information.",
+      "ObjectType": "Function",
+      "ReturnType": "VERSION",
+      "Verbatim": "FUNCTION GetLibVersion : VERSION",
+      "Variables": [
+        {
+          "Name": "GetLibVersion",
+          "Type": {
+            "Class": "VERSION"
+          },
+          "Scope": [
+            "return",
+            "output"
+          ]
+        }
+      ],
+      "STDeclaration": "// This function has been automatically generated from the project information.\nFUNCTION GetLibVersion : VERSION\nVAR_INPUT\nEND_VAR\n",
+      "STImplementation": "GetLibVersion.uiMajor       := 0;\nGetLibVersion.uiMinor       := 2;\nGetLibVersion.uiServicePack := 5;\nGetLibVersion.uiPatch       := 3;\n",
+      "ObjectProperties": [
+        {
+          "Name": "BuildEnableSystemCall",
+          "Value": "true"
+        }
+      ]
+    },
+    "IsLibReleased": {
+      "Name": "IsLibReleased",
+      "Comment": " This function has been automatically generated from the project information.",
+      "ObjectType": "Function",
+      "ReturnType": "BOOL",
+      "Verbatim": "FUNCTION IsLibReleased : BOOL",
+      "Variables": [
+        {
+          "Name": "IsLibReleased",
+          "Type": {
+            "Class": "BOOL"
+          },
+          "Scope": [
+            "return",
+            "output"
+          ]
+        }
+      ],
+      "STDeclaration": "// This function has been automatically generated from the project information.\nFUNCTION IsLibReleased : BOOL\nVAR_INPUT\nEND_VAR\n",
+      "STImplementation": "IsLibReleased := FALSE;\n",
+      "ObjectProperties": [
+        {
+          "Name": "BuildEnableSystemCall",
+          "Value": "true"
+        }
+      ]
+    },
+    "chain_of_state": {
+      "Name": "chain_of_state",
+      "ObjectType": "Function",
+      "ReturnType": "BOOL",
+      "Verbatim": "FUNCTION chain_of_state : BOOL",
+      "Variables": [
+        {
+          "Name": "chain_of_state",
+          "Type": {
+            "Class": "BOOL"
+          },
+          "Scope": [
+            "return",
+            "output"
+          ]
+        },
+        {
+          "Name": "state",
+          "Type": {
+            "Class": "STATE"
+          },
+          "Scope": [
+            "input"
+          ]
+        },
+        {
+          "Name": "hierarchy",
+          "Type": {
+            "Class": "Pointer",
+            "Verbatim": "POINTER TO Tuple",
+            "BaseType": {
+              "Class": "Tuple"
+            }
+          },
+          "Attributes": {
+            "variable_length_array_original_scope": {
+              "Value": "Inout"
+            },
+            "variable_length_array": {
+              "Value": "ARRAY[*] OF Tuple"
+            },
+            "Dimensions": {
+              "Value": "1"
+            }
+          },
+          "Scope": [
+            "constant",
+            "input"
+          ]
+        },
+        {
+          "Name": "chain",
+          "Type": {
+            "Class": "Chain"
+          },
+          "Scope": [
+            "inOut"
+          ]
+        },
+        {
+          "Name": "super_chain",
+          "Type": {
+            "Class": "Chain"
+          },
+          "Scope": [
+            "local"
+          ]
+        },
+        {
+          "Name": "super_state",
+          "Type": {
+            "Class": "STATE"
+          },
+          "Scope": [
+            "local"
+          ]
+        }
+      ],
+      "STDeclaration": "FUNCTION chain_of_state : BOOL\nVAR_INPUT\n\t(* Jump state for which to build the chain of states. *)\n\tstate : STATE;\nEND_VAR\nVAR_IN_OUT CONSTANT\n\t(* Hierarchy of states used to build the chain. *)\n\thierarchy : ARRAY[*] OF Tuple;\nEND_VAR\nVAR_IN_OUT\n\t(* Chain of states being built for the jump state. *)\n\tchain : Chain;\nEND_VAR\nVAR\n\t(* Temporary chain used to build the reverse chain of states leading to the jump state. *)\n\tsuper_chain : Chain;\n\t(* Temporary variable to hold the current state being processed in the reverse chain. *)\n\tsuper_state : STATE;\nEND_VAR\n",
+      "STImplementation": "chain_of_state := FALSE;\nsuper_state    := state;\n\nWHILE super_state <> EMPTY_STATE DO\n\tIF NOT push_state_to_chain(super_state, super_chain) THEN\n\t\tRETURN;\n\tEND_IF\n\n\tsuper_state := super_state_of(super_state, hierarchy);\nEND_WHILE\n\n(* Pop all states from the original chain. This empties the original\n   chain before transferring states from the reverse chain. As a\n   by-product, the original chain will be empty and cleared before\n   states are transferred from the reverse chain. *)\nWHILE pop_state_from_chain(super_state, chain) DO\n\t;\nEND_WHILE;\n\n(* Transfer states from the reverse chain back to the original chain.\n   This will never fail in practice. The reverse chain fits, so the\n   transfer back to the original chain will always succeed. The push\n   check exists for completeness. *)\nWHILE pop_state_from_chain(super_state, super_chain) DO\n\tIF NOT push_state_to_chain(super_state, chain) THEN\n\t\tRETURN;\n\tEND_IF\nEND_WHILE\n\nchain_of_state := TRUE;\n"
+    },
+    "depth_in_chain": {
+      "Name": "depth_in_chain",
+      "ObjectType": "Function",
+      "ReturnType": "DEPTH",
+      "Verbatim": "FUNCTION depth_in_chain : DEPTH",
+      "Variables": [
+        {
+          "Name": "depth_in_chain",
+          "Type": {
+            "Class": "DEPTH"
+          },
+          "Scope": [
+            "return",
+            "output"
+          ]
+        },
+        {
+          "Name": "state",
+          "Type": {
+            "Class": "STATE"
+          },
+          "Comment": " The state whose depth in the chain is to be found ",
+          "Scope": [
+            "input"
+          ]
+        },
+        {
+          "Name": "chain",
+          "Type": {
+            "Class": "Chain"
+          },
+          "Comment": " The chain in which to find the depth of the given state ",
+          "Scope": [
+            "constant",
+            "inOut"
+          ]
+        },
+        {
+          "Name": "depth",
+          "Type": {
+            "Class": "DEPTH"
+          },
+          "Comment": " The current depth being checked in the chain ",
+          "Scope": [
+            "local"
+          ]
+        }
+      ],
+      "STDeclaration": "FUNCTION depth_in_chain : DEPTH\nVAR_INPUT\n\tstate : STATE; (* The state whose depth in the chain is to be found *)\nEND_VAR\nVAR_IN_OUT CONSTANT\n\tchain : Chain; (* The chain in which to find the depth of the given state *)\nEND_VAR\nVAR\n\tdepth : DEPTH; (* The current depth being checked in the chain *)\nEND_VAR\n",
+      "STImplementation": "depth_in_chain := ERROR_DEPTH;\n\nFOR depth := LOWER_BOUND(chain.states, 1) TO UPPER_BOUND(chain.states, 1) DO\n\t(* The FOR loop iterates through the states in the chain,\n\t   inclusively from the lower bound to the upper bound, to find the\n\t   depth of the given state. Fail when the scan depth matches or\n\t   exceeds the chain depth. In practice, it will never exceed the\n\t   chain depth. *)\n\tIF depth >= chain.depth THEN\n\t\tEXIT;\n\tEND_IF\n\n\tIF chain.states[depth] = state THEN\n\t\tdepth_in_chain := depth;\n\t\tEXIT;\n\tEND_IF\nEND_FOR\n"
+    },
+    "lca": {
+      "Name": "lca",
+      "ObjectType": "Function",
+      "ReturnType": "DEPTH",
+      "Verbatim": "FUNCTION lca : DEPTH",
+      "Variables": [
+        {
+          "Name": "lca",
+          "Type": {
+            "Class": "DEPTH"
+          },
+          "Scope": [
+            "return",
+            "output"
+          ]
+        },
+        {
+          "Name": "outgoing",
+          "Type": {
+            "Class": "Chain"
+          },
+          "Scope": [
+            "constant",
+            "inOut"
+          ]
+        },
+        {
+          "Name": "incoming",
+          "Type": {
+            "Class": "Chain"
+          },
+          "Scope": [
+            "constant",
+            "inOut"
+          ]
+        },
+        {
+          "Name": "depth",
+          "Type": {
+            "Class": "DEPTH"
+          },
+          "Initial": "LOWER_DEPTH",
+          "Scope": [
+            "local"
+          ]
+        }
+      ],
+      "STDeclaration": "FUNCTION lca : DEPTH\nVAR_IN_OUT CONSTANT\n\toutgoing : Chain;\n\tincoming : Chain;\nEND_VAR\nVAR\n\tdepth : DEPTH := LOWER_DEPTH;\nEND_VAR\n",
+      "STImplementation": "WHILE depth < incoming.depth DO\n\tIF depth = outgoing.depth THEN\n\t\tEXIT;\n\tEND_IF\n\n\tIF LOWER_BOUND(outgoing.states, 1) > depth OR depth > UPPER_BOUND(outgoing.states, 1) THEN\n\t\tEXIT;\n\tEND_IF\n\n\tIF outgoing.states[depth] <> incoming.states[depth] THEN\n\t\tEXIT;\n\tEND_IF\n\n\tdepth := depth + 1;\nEND_WHILE\n\nlca := depth;\n"
+    },
+    "pop_state_from_chain": {
+      "Name": "pop_state_from_chain",
+      "ObjectType": "Function",
+      "ReturnType": "BOOL",
+      "Verbatim": "FUNCTION pop_state_from_chain : BOOL",
+      "Variables": [
+        {
+          "Name": "pop_state_from_chain",
+          "Type": {
+            "Class": "BOOL"
+          },
+          "Scope": [
+            "return",
+            "output"
+          ]
+        },
+        {
+          "Name": "state",
+          "Type": {
+            "Class": "STATE"
+          },
+          "Comment": " The state popped from the chain, if successful ",
+          "Scope": [
+            "inOut"
+          ]
+        },
+        {
+          "Name": "chain",
+          "Type": {
+            "Class": "Chain"
+          },
+          "Comment": " The chain from which to pop the state ",
+          "Scope": [
+            "inOut"
+          ]
+        },
+        {
+          "Name": "depth",
+          "Type": {
+            "Class": "DEPTH"
+          },
+          "Comment": " The depth of the chain after pre-decrementing ",
+          "Scope": [
+            "local"
+          ]
+        }
+      ],
+      "STDeclaration": "FUNCTION pop_state_from_chain : BOOL\nVAR_IN_OUT\n\tstate : STATE; (* The state popped from the chain, if successful *)\n\tchain : Chain; (* The chain from which to pop the state *)\nEND_VAR\nVAR\n\tdepth : DEPTH; (* The depth of the chain after pre-decrementing *)\nEND_VAR\n",
+      "STImplementation": "pop_state_from_chain := FALSE;\ndepth                := chain.depth - 1; (* pre-decrement the depth of the chain *)\n\n(* Answer FALSE if the pre-decremented depth is out of bounds, TRUE\n   otherwise. Zero out the popped state in the chain. Not strictly\n   necessary, but helps prevent stale states. *)\nIF LOWER_BOUND(chain.states, 1) > depth OR depth > UPPER_BOUND(chain.states, 1) THEN\n\tRETURN;\nEND_IF\n\nchain.depth          := depth;\nstate                := chain.states[depth];\nchain.states[depth]  := EMPTY_STATE;\npop_state_from_chain := TRUE;\n"
+    },
+    "push_state_to_chain": {
+      "Name": "push_state_to_chain",
+      "ObjectType": "Function",
+      "ReturnType": "BOOL",
+      "Verbatim": "FUNCTION push_state_to_chain : BOOL",
+      "Variables": [
+        {
+          "Name": "push_state_to_chain",
+          "Type": {
+            "Class": "BOOL"
+          },
+          "Scope": [
+            "return",
+            "output"
+          ]
+        },
+        {
+          "Name": "state",
+          "Type": {
+            "Class": "STATE"
+          },
+          "Scope": [
+            "input"
+          ]
+        },
+        {
+          "Name": "chain",
+          "Type": {
+            "Class": "Chain"
+          },
+          "Scope": [
+            "inOut"
+          ]
+        }
+      ],
+      "STDeclaration": "FUNCTION push_state_to_chain : BOOL\nVAR_INPUT\n\tstate : STATE;\nEND_VAR\nVAR_IN_OUT\n\tchain : Chain;\nEND_VAR\n",
+      "STImplementation": "push_state_to_chain := FALSE;\n\nIF state = EMPTY_STATE THEN\n\tRETURN;\nEND_IF\n\nIF LOWER_BOUND(chain.states, 1) > chain.depth OR chain.depth > UPPER_BOUND(chain.states, 1) THEN\n\tRETURN;\nEND_IF\n\nchain.states[chain.depth] := state;\nchain.depth               := chain.depth + 1;\npush_state_to_chain       := TRUE;\n"
+    },
+    "state_at_depth": {
+      "Name": "state_at_depth",
+      "ObjectType": "Function",
+      "ReturnType": "STATE",
+      "Verbatim": "FUNCTION state_at_depth : STATE",
+      "Variables": [
+        {
+          "Name": "state_at_depth",
+          "Type": {
+            "Class": "STATE"
+          },
+          "Scope": [
+            "return",
+            "output"
+          ]
+        },
+        {
+          "Name": "depth",
+          "Type": {
+            "Class": "DEPTH"
+          },
+          "Scope": [
+            "input"
+          ]
+        },
+        {
+          "Name": "chain",
+          "Type": {
+            "Class": "Chain"
+          },
+          "Comment": " Chain in which to find the state at the given depth ",
+          "Scope": [
+            "constant",
+            "inOut"
+          ]
+        }
+      ],
+      "STDeclaration": "FUNCTION state_at_depth : STATE\nVAR_INPUT\n\tdepth : DEPTH;\nEND_VAR\nVAR_IN_OUT CONSTANT\n\tchain : Chain; (* Chain in which to find the state at the given depth *)\nEND_VAR\n",
+      "STImplementation": "state_at_depth := EMPTY_STATE;\n\nIF LOWER_BOUND(chain.states, 1) > depth THEN\n\tRETURN;\nEND_IF\n\nIF depth > UPPER_BOUND(chain.states, 1) THEN\n\tRETURN;\nEND_IF\n\nstate_at_depth := chain.states[depth];\n"
+    },
+    "super_state_of": {
+      "Name": "super_state_of",
+      "Comment": "\n===============================================================================\nFunction : super_state_of\n\nPurpose:\n    Returns the super-state associated with a state in the hierarchy.\n\nApplication:\n    Look up the parent state while traversing a state hierarchy.\n\nInputs:\n    state       - State whose super-state is to be found.\n    hierarchy   - Array of super-state/sub-state tuples to search.\n\nReturn Value:\n    STATE       - The super-state from the first matching tuple, or\n                  EMPTY_STATE when no tuple matches.\n\nAssumptions:\n    - Each tuple associates a sub-state with its super-state.\n    - A sub-state occurs at most once in the hierarchy.\n\nLimitations:\n    - EMPTY_STATE represents both a top-level state and a state not found.\n    - The lookup is linear in the number of hierarchy tuples.\n\nExample:\n\n    super_state := super_state_of(\n        state := sub_state,\n        hierarchy := hierarchy\n    );\n===============================================================================\n",
+      "ObjectType": "Function",
+      "ReturnType": "STATE",
+      "Verbatim": "FUNCTION super_state_of : STATE",
+      "Variables": [
+        {
+          "Name": "super_state_of",
+          "Type": {
+            "Class": "STATE"
+          },
+          "Scope": [
+            "return",
+            "output"
+          ]
+        },
+        {
+          "Name": "state",
+          "Type": {
+            "Class": "STATE"
+          },
+          "Comment": " Sub-state for which the super-state is to be looked up ",
+          "Scope": [
+            "input"
+          ]
+        },
+        {
+          "Name": "hierarchy",
+          "Type": {
+            "Class": "Pointer",
+            "Verbatim": "POINTER TO Tuple",
+            "BaseType": {
+              "Class": "Tuple"
+            }
+          },
+          "Comment": " Array of state tuples representing the infinite state hierarchy ",
+          "Attributes": {
+            "variable_length_array_original_scope": {
+              "Value": "Inout"
+            },
+            "variable_length_array": {
+              "Value": "ARRAY[*] OF Tuple"
+            },
+            "Dimensions": {
+              "Value": "1"
+            }
+          },
+          "Scope": [
+            "constant",
+            "input"
+          ]
+        },
+        {
+          "Name": "depth",
+          "Type": {
+            "Class": "DEPTH"
+          },
+          "Comment": " Loop index for iterating through topology tuples ",
+          "Scope": [
+            "local"
+          ]
+        }
+      ],
+      "STDeclaration": "(*\n===============================================================================\nFunction : super_state_of\n\nPurpose:\n    Returns the super-state associated with a state in the hierarchy.\n\nApplication:\n    Look up the parent state while traversing a state hierarchy.\n\nInputs:\n    state       - State whose super-state is to be found.\n    hierarchy   - Array of super-state/sub-state tuples to search.\n\nReturn Value:\n    STATE       - The super-state from the first matching tuple, or\n                  EMPTY_STATE when no tuple matches.\n\nAssumptions:\n    - Each tuple associates a sub-state with its super-state.\n    - A sub-state occurs at most once in the hierarchy.\n\nLimitations:\n    - EMPTY_STATE represents both a top-level state and a state not found.\n    - The lookup is linear in the number of hierarchy tuples.\n\nExample:\n\n    super_state := super_state_of(\n        state := sub_state,\n        hierarchy := hierarchy\n    );\n===============================================================================\n*)\nFUNCTION super_state_of : STATE\nVAR_INPUT\n\tstate : STATE; (* Sub-state for which the super-state is to be looked up *)\nEND_VAR\nVAR_IN_OUT CONSTANT\n\thierarchy : ARRAY[*] OF Tuple; (* Array of state tuples representing the infinite state hierarchy *)\nEND_VAR\nVAR\n\tdepth : DEPTH; (* Loop index for iterating through topology tuples *)\nEND_VAR\n",
+      "STImplementation": "super_state_of := EMPTY_STATE;\n\n(* Walk the hierarchy to find the super-state of the given sub-state.\n   Fail if not found by leaving the result as EMPTY_STATE. State's with\n   no super-state amount to top-level states and implicitly have\n   EMPTY_STATE as their super-state. Beneath every such state lies a\n   void of emptiness where infinite possibilities unfold! *)\nFOR depth := LOWER_BOUND(hierarchy, 1) TO UPPER_BOUND(hierarchy, 1) DO\n\tIF hierarchy[depth].subState = state THEN\n\t\tsuper_state_of := hierarchy[depth].superState;\n\t\tEXIT;\n\tEND_IF\nEND_FOR\n"
+    },
+    "Machine": {
+      "Name": "Machine",
+      "ObjectType": "FunctionBlock",
+      "Verbatim": "FUNCTION_BLOCK Machine",
+      "Variables": [
+        {
+          "Name": "chain",
+          "Type": {
+            "Class": "Chain"
+          },
+          "Scope": [
+            "local"
+          ]
+        },
+        {
+          "Name": "stamps",
+          "Type": {
+            "Class": "Array",
+            "Verbatim": "ARRAY [LOWER_DEPTH..UPPER_DEPTH] OF STAMP",
+            "BaseType": {
+              "Class": "STAMP"
+            },
+            "Dimensions": [
+              {
+                "Lower": 0,
+                "Upper": 0
+              }
+            ]
+          },
+          "Scope": [
+            "local"
+          ]
+        }
+      ],
+      "STDeclaration": "FUNCTION_BLOCK Machine\nVAR_INPUT\nEND_VAR\nVAR\n\tchain  : Chain;\n\tstamps : ARRAY[LOWER_DEPTH..UPPER_DEPTH] OF STAMP;\nEND_VAR\n",
+      "Methods": {
+        "AtDepth": {
+          "Name": "AtDepth",
+          "ObjectType": "Method",
+          "ReturnType": "STATE",
+          "Verbatim": "METHOD AtDepth : STATE",
+          "Variables": [
+            {
+              "Name": "AtDepth",
+              "Type": {
+                "Class": "STATE"
+              },
+              "Scope": [
+                "return",
+                "output"
+              ]
+            },
+            {
+              "Name": "depth",
+              "Type": {
+                "Class": "DEPTH"
+              },
+              "Scope": [
+                "input"
+              ]
+            }
+          ],
+          "STDeclaration": "METHOD AtDepth : STATE\nVAR_INPUT\n\tdepth : DEPTH;\nEND_VAR\n",
+          "STImplementation": "AtDepth := EMPTY_STATE;\n\nIF LOWER_BOUND(chain.states, 1) > depth OR depth > UPPER_BOUND(chain.states, 1) THEN\n\tRETURN;\nEND_IF\n\nIF depth > chain.depth THEN\n\tRETURN;\nEND_IF\n\nAtDepth := chain.states[depth];\n"
+        },
+        "ElapsedInState": {
+          "Name": "ElapsedInState",
+          "ObjectType": "Method",
+          "ReturnType": "STAMP",
+          "Verbatim": "METHOD ElapsedInState : STAMP",
+          "Variables": [
+            {
+              "Name": "ElapsedInState",
+              "Type": {
+                "Class": "STAMP"
+              },
+              "Scope": [
+                "return",
+                "output"
+              ]
+            },
+            {
+              "Name": "state",
+              "Type": {
+                "Class": "STATE"
+              },
+              "Scope": [
+                "input"
+              ]
+            },
+            {
+              "Name": "now",
+              "Type": {
+                "Class": "STAMP"
+              },
+              "Scope": [
+                "local"
+              ]
+            },
+            {
+              "Name": "stamp",
+              "Type": {
+                "Class": "STAMP"
+              },
+              "Scope": [
+                "local"
+              ]
+            }
+          ],
+          "STDeclaration": "METHOD ElapsedInState : STAMP\nVAR_INPUT\n\tstate : STATE;\nEND_VAR\nVAR\n\tnow   : STAMP;\n\tstamp : STAMP;\nEND_VAR\n",
+          "STImplementation": "ElapsedInState := EMPTY_STAMP;\n\nIF SysTimeRtcHighResGet(now) <> CmpErrors.Errors.ERR_OK THEN\n\tRETURN;\nEND_IF\n\nstamp := StampInState(state);\n\nIF stamp = EMPTY_STAMP THEN\n\tRETURN;\nEND_IF\n\nElapsedInState := now - stamp;\n"
+        },
+        "EnterState": {
+          "Name": "EnterState",
+          "ObjectType": "Method",
+          "AccessModifiers": [
+            "Protected"
+          ],
+          "ReturnType": "BOOL",
+          "Verbatim": "METHOD PROTECTED EnterState : BOOL",
+          "Variables": [
+            {
+              "Name": "EnterState",
+              "Type": {
+                "Class": "BOOL"
+              },
+              "Scope": [
+                "return",
+                "output"
+              ]
+            },
+            {
+              "Name": "depth",
+              "Type": {
+                "Class": "DEPTH"
+              },
+              "Scope": [
+                "input"
+              ]
+            }
+          ],
+          "STDeclaration": "METHOD PROTECTED EnterState : BOOL\nVAR_INPUT\n\tdepth : DEPTH;\nEND_VAR\n",
+          "STImplementation": "EnterState := FALSE;\n\nIF LOWER_BOUND(stamps, 1) > depth OR depth > UPPER_BOUND(stamps, 1) THEN\n\tRETURN;\nEND_IF\n\nIF SysTimeRtcHighResGet(stamps[depth]) <> CmpErrors.Errors.ERR_OK THEN\n\tRETURN;\nEND_IF\n\nEnterState := TRUE;\n"
+        },
+        "ExitState": {
+          "Name": "ExitState",
+          "ObjectType": "Method",
+          "AccessModifiers": [
+            "Protected"
+          ],
+          "ReturnType": "BOOL",
+          "Verbatim": "METHOD PROTECTED ExitState : BOOL",
+          "Variables": [
+            {
+              "Name": "ExitState",
+              "Type": {
+                "Class": "BOOL"
+              },
+              "Scope": [
+                "return",
+                "output"
+              ]
+            },
+            {
+              "Name": "depth",
+              "Type": {
+                "Class": "DEPTH"
+              },
+              "Scope": [
+                "input"
+              ]
+            }
+          ],
+          "STDeclaration": "METHOD PROTECTED ExitState : BOOL\nVAR_INPUT\n\tdepth : DEPTH;\nEND_VAR\n",
+          "STImplementation": "ExitState := FALSE;\n\nIF LOWER_BOUND(stamps, 1) > depth OR depth > UPPER_BOUND(stamps, 1) THEN\n\tRETURN;\nEND_IF\n\nstamps[depth] := EMPTY_STAMP;\nExitState     := TRUE;\n"
+        },
+        "GoTo": {
+          "Name": "GoTo",
+          "ObjectType": "Method",
+          "ReturnType": "BOOL",
+          "Verbatim": "METHOD GoTo : BOOL",
+          "Variables": [
+            {
+              "Name": "GoTo",
+              "Type": {
+                "Class": "BOOL"
+              },
+              "Scope": [
+                "return",
+                "output"
+              ]
+            },
+            {
+              "Name": "state",
+              "Type": {
+                "Class": "STATE"
+              },
+              "Scope": [
+                "input"
+              ]
+            },
+            {
+              "Name": "hierarchy",
+              "Type": {
+                "Class": "Pointer",
+                "Verbatim": "POINTER TO Tuple",
+                "BaseType": {
+                  "Class": "Tuple"
+                }
+              },
+              "Attributes": {
+                "variable_length_array_original_scope": {
+                  "Value": "Inout"
+                },
+                "variable_length_array": {
+                  "Value": "ARRAY[*] OF Tuple"
+                },
+                "Dimensions": {
+                  "Value": "1"
+                }
+              },
+              "Scope": [
+                "constant",
+                "input"
+              ]
+            },
+            {
+              "Name": "chain",
+              "Type": {
+                "Class": "Chain"
+              },
+              "Scope": [
+                "local"
+              ]
+            },
+            {
+              "Name": "depth",
+              "Type": {
+                "Class": "DEPTH"
+              },
+              "Scope": [
+                "local"
+              ]
+            },
+            {
+              "Name": "sub_state",
+              "Type": {
+                "Class": "STATE"
+              },
+              "Scope": [
+                "local"
+              ]
+            }
+          ],
+          "STDeclaration": "METHOD GoTo : BOOL\nVAR_INPUT\n\tstate : STATE;\nEND_VAR\nVAR_IN_OUT CONSTANT\n\thierarchy : ARRAY[*] OF Tuple;\nEND_VAR\nVAR\n\tchain     : Chain;\n\tdepth     : DEPTH;\n\tsub_state : STATE;\nEND_VAR\n",
+          "STImplementation": "GoTo := FALSE;\n\n(* Build the chain of states leading to the target jump state based on the given hierarchy. *)\nIF NOT chain_of_state(state, hierarchy, chain) THEN\n\tRETURN;\nEND_IF\n\n(* Determine the depth of the least-common ancestor between the current chain and the jump chain. *)\ndepth := lca(THIS^.chain, chain);\n\n{analysis -41}\nWHILE THIS^.chain.depth > depth DO\n\tIF NOT ExitState(THIS^.chain.depth - 1) THEN\n\t\tRETURN;\n\tEND_IF\n\n\tIF NOT pop_state_from_chain(sub_state, THIS^.chain) THEN\n\t\tRETURN;\n\tEND_IF\nEND_WHILE\n\nWHILE THIS^.chain.depth < chain.depth DO\n\tIF NOT push_state_to_chain(state_at_depth(THIS^.chain.depth, chain), THIS^.chain) THEN\n\t\tRETURN;\n\tEND_IF\n\n\tIF NOT EnterState(THIS^.chain.depth - 1) THEN\n\t\tRETURN;\n\tEND_IF\nEND_WHILE\n\n{analysis +41}\nGoTo := TRUE;\n"
+        },
+        "InState": {
+          "Name": "InState",
+          "ObjectType": "Method",
+          "ReturnType": "BOOL",
+          "Verbatim": "METHOD InState : BOOL",
+          "Variables": [
+            {
+              "Name": "InState",
+              "Type": {
+                "Class": "BOOL"
+              },
+              "Scope": [
+                "return",
+                "output"
+              ]
+            },
+            {
+              "Name": "state",
+              "Type": {
+                "Class": "STATE"
+              },
+              "Scope": [
+                "input"
+              ]
+            }
+          ],
+          "STDeclaration": "METHOD InState : BOOL\nVAR_INPUT\n\tstate : STATE;\nEND_VAR\n",
+          "STImplementation": "InState := depth_in_chain(state, chain) <> ERROR_DEPTH;\n"
+        },
+        "StampAtDepth": {
+          "Name": "StampAtDepth",
+          "ObjectType": "Method",
+          "ReturnType": "STAMP",
+          "Verbatim": "METHOD StampAtDepth : STAMP",
+          "Variables": [
+            {
+              "Name": "StampAtDepth",
+              "Type": {
+                "Class": "STAMP"
+              },
+              "Scope": [
+                "return",
+                "output"
+              ]
+            },
+            {
+              "Name": "depth",
+              "Type": {
+                "Class": "DEPTH"
+              },
+              "Scope": [
+                "input"
+              ]
+            }
+          ],
+          "STDeclaration": "METHOD StampAtDepth : STAMP\nVAR_INPUT\n\tdepth : DEPTH;\nEND_VAR\n",
+          "STImplementation": "StampAtDepth := EMPTY_STAMP;\n\nIF depth = ERROR_DEPTH THEN\n\tRETURN;\nEND_IF\n\nIF LOWER_BOUND(stamps, 1) > depth OR depth > UPPER_BOUND(stamps, 1) THEN\n\tRETURN;\nEND_IF\n\nStampAtDepth := stamps[depth];\n"
+        },
+        "StampInState": {
+          "Name": "StampInState",
+          "ObjectType": "Method",
+          "ReturnType": "STAMP",
+          "Verbatim": "METHOD StampInState : STAMP",
+          "Variables": [
+            {
+              "Name": "StampInState",
+              "Type": {
+                "Class": "STAMP"
+              },
+              "Scope": [
+                "return",
+                "output"
+              ]
+            },
+            {
+              "Name": "state",
+              "Type": {
+                "Class": "STATE"
+              },
+              "Scope": [
+                "input"
+              ]
+            }
+          ],
+          "STDeclaration": "METHOD StampInState : STAMP\nVAR_INPUT\n\tstate : STATE;\nEND_VAR\n",
+          "STImplementation": "StampInState := StampAtDepth(depth_in_chain(state, chain));\n"
+        }
+      },
+      "Properties": {
+        "Depth": {
+          "Name": "Depth",
+          "ObjectType": "Property",
+          "ReturnType": "DEPTH",
+          "Verbatim": "PROPERTY Depth : DEPTH",
+          "STDeclaration": "PROPERTY Depth : DEPTH\n",
+          "Accessors": {
+            "Get": {
+              "Name": "Get",
+              "ObjectType": "Accessor",
+              "STDeclaration": "VAR\nEND_VAR\n",
+              "STImplementation": "Depth := chain.depth;\n"
+            }
+          }
+        }
+      }
+    }
+  }
+}
