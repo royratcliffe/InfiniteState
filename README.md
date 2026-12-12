@@ -93,12 +93,12 @@ Before transitions and elapsed-time queries, update `GVL.now` using a
 monotonically increasing high-resolution timestamp:
 
 ``` structured-text
-IF INF.SysTimeHighResSet(SysTimeHighRes := candidateTimestamp) THEN
-    transitioned := fbMachine.GoTo(
-        state := targetState,
-        hierarchy := stateHierarchy
-    );
-END_IF;
+INF.SysTimeHighResSet(SysTimeHighRes := candidateTimestamp);
+
+transitioned := fbMachine.GoTo(
+    state := targetState,
+    hierarchy := stateHierarchy
+);
 ```
 
 `SysTimeHighResSet` rejects timestamps that are older than or equal to
