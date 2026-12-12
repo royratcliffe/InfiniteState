@@ -11,7 +11,7 @@ IF LOWER_BOUND(chain.states, 1) > depth OR depth > UPPER_BOUND(chain.states, 1) 
 	RETURN;
 END_IF
 
-IF depth > chain.depth THEN
+IF depth >= chain.depth THEN
 	RETURN;
 END_IF
 
