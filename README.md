@@ -46,56 +46,8 @@ your application needs a different maximum depth.
 - `st/` — Structured Text sources extracted from those objects,
   organised by library namespace and object.
 
-- `.vscode/` — Python utilities for extracting and synchronising ST,
-  formatting project JSON, watching for project changes, and updating
-  version information.
-
 The project objects and the extracted ST files are two representations
 of the same library. Keep them synchronised when making changes.
-
-## Development
-
-The repository scripts require Python 3. From the repository root:
-
-``` powershell
-# Extract ST source from the project objects into st/
-python .vscode\extract_st.py
-
-# Check what would change in the project objects after editing st/
-python .vscode\update_st.py --dry-run
-
-# Write the ST changes back into the project objects
-python .vscode\update_st.py
-```
-
-Both scripts accept alternate directories. For example:
-
-``` powershell
-python .vscode\extract_st.py path\to\project -o path\to\st
-python .vscode\update_st.py path\to\project -i path\to\st --dry-run
-```
-
-After editing objects in CODESYS, run `extract_st.py` to refresh the ST
-sources. After editing files under `st/`, run `update_st.py` to apply
-those changes to the corresponding project objects. Review the resulting
-changes before committing.
-
-To update the project version from Git history, run:
-
-``` powershell
-python .vscode\update_version.py --dry-run
-python .vscode\update_version.py
-```
-
-The version updater needs a Git `main` or `master` branch (local or
-remote) to calculate the build number.
-
-An optional pre-commit hook formats staged `.object` JSON files. Enable
-it with:
-
-``` powershell
-git config core.hooksPath .vscode
-```
 
 ## Using the library
 
