@@ -99,6 +99,9 @@ transitioned := fbMachine.GoTo(
     state := targetState,
     hierarchy := stateHierarchy
 );
+
+(* Call the machine to process the transition and drive the outputs. *)
+fbMachine();
 ```
 
 `SysTimeHighResSet` rejects timestamps that are older than or equal to
