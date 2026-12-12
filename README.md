@@ -7,6 +7,13 @@ the machine’s active path as a `Chain`. When asked to move to a state,
 the machine finds the least-common ancestor of the current and target
 paths, exits the old branch, and enters the new one.
 
+## Requirements
+
+- CODESYS V3
+- Structured Text support
+- A caller-maintained high-resolution timestamp for entry and elapsed-time
+  calculations
+
 ## Features
 
 - Hierarchical state paths described by a caller-supplied array of
@@ -15,17 +22,21 @@ paths, exits the old branch, and enters the new one.
 - `Machine.GoTo` transitions between states while retaining their shared
   ancestors.
 
-- `Machine.InState`, `Machine.AtDepth`, and `Machine.Depth` inspect the
-  active path.
+- `Machine.InState`, `Machine.AtDepth`, `Machine.StampInState`,
+  `Machine.StampAtDepth`, and `Machine.ElapsedInState` inspect the active
+  path and its timestamps.
 
-- Entry and exit bookkeeping uses `SysTimeRtc` high-resolution
-  timestamps.
+- Entry, exit, and elapsed-time bookkeeping use the library’s `STAMP`
+  (`ULINT`) type.
 
-- Helper functions build and compare state paths.
+- Helper functions build, compare, and transform state chains.
+
+- `SysTimeHighResSet` advances the shared `GVL.now` timestamp without
+  moving it backwards.
 
 `STATE` is an alias for `UINT`; state `0` is the hierarchy's no-parent
 sentinel. The default path depth is indexed from `LOWER_DEPTH` (`0`)
-through `UPPER_DEPTH` (`7`). Adjust these constants in `Constants` if
+through `UPPER_DEPTH` (`7`). Adjust these constants in `GVL` if
 your application needs a different maximum depth.
 
 ## Repository layout
@@ -35,7 +46,7 @@ your application needs a different maximum depth.
 - `st/` — Structured Text sources extracted from those objects,
   organised by library namespace and object.
 
-- `scripts/` — Python utilities for extracting and synchronising ST,
+- `.vscode/` — Python utilities for extracting and synchronising ST,
   formatting project JSON, watching for project changes, and updating
   version information.
 
@@ -48,20 +59,20 @@ The repository scripts require Python 3. From the repository root:
 
 ``` powershell
 # Extract ST source from the project objects into st/
-python scripts/extract_st.py
+python .vscode\extract_st.py
 
 # Check what would change in the project objects after editing st/
-python scripts/update_st.py --dry-run
+python .vscode\update_st.py --dry-run
 
 # Write the ST changes back into the project objects
-python scripts/update_st.py
+python .vscode\update_st.py
 ```
 
 Both scripts accept alternate directories. For example:
 
 ``` powershell
-python scripts/extract_st.py path\to\project -o path\to\st
-python scripts/update_st.py path\to\project -i path\to\st --dry-run
+python .vscode\extract_st.py path\to\project -o path\to\st
+python .vscode\update_st.py path\to\project -i path\to\st --dry-run
 ```
 
 After editing objects in CODESYS, run `extract_st.py` to refresh the ST
@@ -72,8 +83,8 @@ changes before committing.
 To update the project version from Git history, run:
 
 ``` powershell
-python scripts/update_version.py --dry-run
-python scripts/update_version.py
+python .vscode\update_version.py --dry-run
+python .vscode\update_version.py
 ```
 
 The version updater needs a Git `main` or `master` branch (local or
@@ -83,7 +94,7 @@ An optional pre-commit hook formats staged `.object` JSON files. Enable
 it with:
 
 ``` powershell
-git config core.hooksPath scripts
+git config core.hooksPath .vscode
 ```
 
 ## Using the library
@@ -98,12 +109,36 @@ and `2` as the parent of `3`; navigating to `3` builds the active path
 The machine exposes:
 
 | Member | Purpose |
-|------------------------------------|------------------------------------|
-| `GoTo(state, hierarchy)` | Navigate to a state; returns whether the transition succeeded. |
+|---|---|
+| `GoTo(state, hierarchy)` | Navigate to a state and return whether the transition succeeded. |
 | `InState(state)` | Test whether a state is in the active path. |
 | `AtDepth(depth)` | Read the state at a path depth. |
+| `StampInState(state)` | Read the entry timestamp for an active state. |
+| `StampAtDepth(depth)` | Read the entry timestamp at a path depth. |
+| `ElapsedInState(state)` | Read elapsed time since a state was entered. |
 | `Depth` | Read the current path depth. |
 
-`GoTo` performs path and timestamp bookkeeping. Application-specific
-behaviour to run on state entry or exit should be implemented by the
-application around its state transitions.
+Entry and exit state lists are available after a transition:
+
+| Output | Purpose |
+|---|---|
+| `EntryDepth`, `EntryStates` | States entered during the latest transition. |
+| `ExitDepth`, `ExitStates` | States exited during the latest transition. |
+
+Before transitions and elapsed-time queries, update `GVL.now` using a
+monotonically increasing high-resolution timestamp:
+
+``` structured-text
+IF INF.SysTimeHighResSet(SysTimeHighRes := candidateTimestamp) THEN
+    transitioned := fbMachine.GoTo(
+        state := targetState,
+        hierarchy := stateHierarchy
+    );
+END_IF;
+```
+
+`SysTimeHighResSet` rejects timestamps that are older than or equal to
+`GVL.now`. `GoTo` does not read the RTC itself; application code is
+responsible for supplying the current timestamp. Application-specific
+behaviour to run on state entry or exit can be implemented around
+`EntryStates` and `ExitStates`.
