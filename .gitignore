@@ -29,3 +29,6 @@ project/**/*.theirs
 
 # Ignore .apsession
 .apsession
+
+# Do not ignore the st directory
+!st/
