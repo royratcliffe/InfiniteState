@@ -104,6 +104,14 @@ transitioned := fbMachine.GoTo(
 fbMachine();
 ```
 
+The `Depth`, `States`, `EntryDepth`, `EntryStates`, `ExitDepth`, and
+`ExitStates` outputs are refreshed when the function-block instance executes.
+Call `fbMachine()` after `GoTo` and before reading these outputs; calling the
+method alone does not refresh them. If `GoTo` returns `FALSE` during the exit
+or entry steps, the active path may already be partially changed. Execute the
+function block and inspect the outputs for the state reached so far before
+requesting another transition.
+
 `SysTimeHighResSet` rejects timestamps that are older than or equal to
 `GVL.now`. `GoTo` does not read the RTC itself; application code is
 responsible for supplying the current timestamp. Application-specific
